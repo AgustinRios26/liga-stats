@@ -398,7 +398,7 @@ function renderResults(){
       <td><span class="res res-${p.res}" data-tip="${RES_TXT[p.res]} ${p.gf} a ${p.gc}"><b>${p.res}</b>${p.gf}–${p.gc}</span></td>
       <td>${par("xg",2)}</td><td>${par("possession",0)}%</td><td>${par("shots",0)}</td><td>${par("shotsOn",0)}</td>
       <td class="left txt">${esc(p.rivalDt || "–")}</td>
-      <td><span class="report-link">Ver informe</span></td>
+      <td><a class="report-link" href="${esc(p.file)}">Ver informe</a></td>
     </tr>`;
   });
   t.innerHTML = html + "</tbody>";
@@ -1377,7 +1377,7 @@ function renderFicha(nombre){
   let html = `<button class="modal-close" onclick="cerrarFicha()" aria-label="Cerrar">×</button>
     <div class="eyebrow">Ficha de jugador · ${esc(TEAM)}</div>
     <h2>${esc(pl.name)} <span class="muted" style="font-size:16px; font-weight:400;">${esc({G:"Arquero",D:"Defensor",M:"Mediocampista",F:"Delantero"}[pl.position]||pl.position||"")}</span></h2>`;
-  if(window.FICHAS_LPF && window.FICHAS_LPF[pl.name]) html += `<p style="margin:2px 0 6px"><span class="report-link">Ver su ficha contra toda la liga</span></p>`;
+  if(window.FICHAS_LPF && window.FICHAS_LPF[pl.name]) html += `<p style="margin:2px 0 6px"><a class="report-link" href="${window.FICHAS_LPF[pl.name]}">Ver su ficha contra toda la liga</a></p>`;
   if(!A){
     html += `<p class="muted">No jugó en los partidos elegidos. Elegí otros partidos en los filtros de abajo.</p>`;
     host.innerHTML = html; return;
