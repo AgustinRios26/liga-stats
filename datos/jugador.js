@@ -387,11 +387,11 @@ function pintarCmp(){
     if(m.grupo !== grupo){ h += `<div class="pbar-grupo">${m.grupo}</div>`; grupo = m.grupo; }
     h += `<div class="cmp-fila ${cl}"><div class="va">${fmt(k,a)}<small> P${pct(P,k)==null?"–":pct(P,k)}</small></div><div class="l">${esc(m.label)}<div style="font-size:10.5px;color:var(--ink-faint)">${etq}</div></div><div class="vb">${fmt(k,b)}<small> P${pct(B,k)==null?"–":pct(B,k)}</small></div></div>`;
   });
-  h = `<p style="margin:0 0 6px; font-size:14px"><b style="color:var(--home)">${esc(ln(P.name))}</b> es mejor en <b>${gA}</b> métricas, <b style="color:var(--away)">${esc(ln(B.name))}</b> en <b>${gB}</b>. <a class="report-link" href="${R}${B.u}">Ver la ficha de ${esc(B.name)}</a></p>` + h;
+  h = `<p style="margin:0 0 6px; font-size:14px"><b style="color:var(--home)">${esc(ln(P.name))}</b> es mejor en <b>${gA}</b> métricas, <b style="color:var(--away)">${esc(ln(B.name))}</b> en <b>${gB}</b>. ${["talleres","belgrano"].includes(B.ts) ? `<a class="report-link" href="${R}${B.u}">Ver la ficha de ${esc(B.name)}</a>` : ""}</p>` + h;
   out.innerHTML = h;
 }
 function nav(){
-  return `<div class="sitio-nav"><a class="marca" href="${R}index.html"><img src="${R}favicon.png" alt="" class="marca-logo">Liga <b>Stats</b></a><a href="${R}index.html">Inicio</a><a href="${R}liga/index.html">Mejores jugadores</a><a href="${R}simulador/index.html">Simulador</a><a href="${R}previa/index.html">Previa</a><a href="../index.html">${esc(P.tn)}</a><div class="sp"></div><button type="button" class="tema-btn" aria-label="Cambiar entre modo claro y oscuro"></button><div class="buscador"></div></div>`;
+  return `<div class="sitio-nav"><a class="marca" href="${R}index.html"><img src="${R}favicon.png" alt="" class="marca-logo">Liga <b>Stats</b></a><a href="${R}index.html">Inicio</a><a href="${R}simulador/index.html">Simulador</a><a href="../index.html">${esc(P.tn)}</a><div class="sp"></div><button type="button" class="tema-btn" aria-label="Cambiar entre modo claro y oscuro"></button><div class="buscador"></div></div>`;
 }
 const partes = [resumen(), percentiles(), fisico(), dinamismo(), mapas(), partidos(), distribucion(), parecidos(), comparar()].filter(Boolean);
 const ids = [["resumen","Resumen"],["percentiles","Percentiles"],["fisico","Físico"],["dinamismo","Dinamismo"],["mapas","Mapas"],["partidos","Partidos"],["distribucion","En la liga"],["parecidos","Parecidos"],["comparar","Comparar"]]
